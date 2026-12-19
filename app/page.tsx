@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
@@ -8,7 +8,7 @@ import gsap from "gsap";
 import ChatWidget from "@/components/ChatWidget";
 import "./chat-widget.css";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDownRight, ArrowUpRight, AudioLines, Menu } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, AudioLines, Menu, X } from "lucide-react";
 
 const MIC_MODEL = "/microphone.glb";
 
@@ -56,6 +56,8 @@ const performanceImage = "https://images.unsplash.com/photo-1516280440614-37939b
 const consoleImage = "https://images.unsplash.com/photo-1598653222000-6b7b7a552625?auto=format&fit=crop&w=1800&q=90";
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
@@ -77,10 +79,12 @@ export default function Home() {
   return <main>
     <div className="scroll-mic" aria-hidden="true"><MicScene /></div>
     <header className="header">
-      <a className="wordmark" href="#home"><AudioLines size={21} /> MIXBEE<span>.</span></a>
-      <nav><a href="#studio">Studio</a><a href="#sound">What we do</a><a href="#contact">Contact</a></nav>
+      <a className="wordmark" href="#home" onClick={() => setMenuOpen(false)}><AudioLines size={21} /> MIXBEE<span>.</span></a>
+      <nav className={menuOpen ? "nav-open" : ""}>
+        <a href="#studio" onClick={() => setMenuOpen(false)}>Studio</a><a href="#sound" onClick={() => setMenuOpen(false)}>What we do</a><a href="#gallery" onClick={() => setMenuOpen(false)}>Gallery</a><a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+      </nav>
       <a className="header-book" href="/booking">Book a session <ArrowUpRight size={16} /></a>
-      <button className="mobile-menu" aria-label="Open menu"><Menu /></button>
+      <button className="mobile-menu" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
     </header>
 
     <div className="page-flow">
@@ -119,6 +123,15 @@ export default function Home() {
 
       <section className="full-image scene-image" style={{ backgroundImage: `linear-gradient(90deg,rgba(8,5,15,.62),rgba(8,5,15,.05)),url(${consoleImage})` }}>
         <div className="image-caption reveal"><span className="eyebrow">DETAIL MAKES THE DIFFERENCE</span><h2>HEAR<br />EVERYTHING.</h2></div>
+      </section>
+
+      <section className="gallery-section" id="gallery">
+        <div className="gallery-heading reveal"><span className="eyebrow">INSIDE THE CREATIVE SPACE</span><h2>MADE FOR<br /><span>THE MUSIC.</span></h2><p>A closer look at the spaces, tools and moments behind the sound.</p></div>
+        <div className="gallery-grid">
+          <div className="gallery-photo gallery-photo-large reveal" style={{ backgroundImage: `url(${studioImage})` }} />
+          <div className="gallery-photo reveal" style={{ backgroundImage: `url(${consoleImage})` }} />
+          <div className="gallery-photo reveal" style={{ backgroundImage: `url(${performanceImage})` }} />
+        </div>
       </section>
 
       <section className="contact" id="contact">
