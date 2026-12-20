@@ -171,3 +171,43 @@ img, video, canvas, svg {
  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:230px 180px;gap:10px}
  .gallery-photo-large{grid-column:span 2;grid-row:auto}
 }
+
+
+:root{--bg:#050505;--text:#f7f6f2;--muted:#aaa79e;--gold:#e7b737;--bright:#ffc928}
+body{background:#050505;color:#f7f6f2}
+.header{position:absolute;background:linear-gradient(180deg,rgba(0,0,0,.8),transparent);border-bottom:1px solid rgba(231,183,55,.16)}
+.wordmark,.wordmark svg{color:#e7b737}.wordmark span{color:#e7b737}
+.header nav{display:none}
+.header-book{border:2px solid #e7b737;border-radius:40px;color:#e7b737;background:transparent}
+.header-book:hover{background:#e7b737;color:#080808}
+.island-wrap{position:absolute;top:0;left:50%;transform:translateX(-50%);width:270px;min-height:70px;display:flex;justify-content:center;z-index:45}
+.gold-island{position:absolute;top:0;width:255px;height:16px;background:linear-gradient(90deg,#d99c13,#ffd044,#d99c13);border-radius:0 0 18px 18px;box-shadow:0 5px 25px rgba(231,183,55,.25)}
+.island-toggle{position:absolute;top:13px;z-index:3;width:58px;height:58px;border:0;border-radius:50%;background:#fff;color:#080808;display:grid;place-items:center;cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.island-menu{position:absolute;top:68px;width:250px;padding:42px 13px 16px;background:rgba(12,12,11,.97);border:1px solid rgba(231,183,55,.4);border-radius:0 0 25px 25px;box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 30px rgba(231,183,55,.12);opacity:0;visibility:hidden;transform:translateY(-13px) scale(.96);transform-origin:top center;transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1),visibility .45s}
+.island-menu a{height:48px;padding:0 13px;display:flex;align-items:center;gap:13px;border-radius:30px;color:#f4f1e9;font-size:15px;font-weight:700;opacity:0;transform:translateY(-10px);transition:opacity .3s,transform .4s,background .25s}
+.island-menu a svg{margin-left:auto;color:#e7b737;opacity:0;transition:opacity .2s}
+.island-menu a:hover{background:#e7b737;color:#090909}
+.island-menu a:hover svg{color:#090909;opacity:1}
+.menu-index{font-size:10px;color:#e7b737;font-weight:700;letter-spacing:.08em}
+.island-open .island-toggle{transform:rotate(180deg)}
+.island-open .island-menu{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.island-open .island-menu a{opacity:1;transform:translateY(0)}
+.hero{background-size:cover;background-position:center;min-height:760px}
+.hero h1 em,.intro-copy h2 em,.sound-heading h2 span,.contact h2 span{color:#e7b737;background:none}
+.eyebrow{color:#d0cec8}.eyebrow>span{background:#e7b737}
+.header-book,.pill-button,.gold-button{background:#ffc928;color:#080808;border-color:#e7b737}
+.gallery-section,.services-section{background:#10100e}
+.service-card{background:linear-gradient(145deg,#191916,#0b0b0a);border:1px solid rgba(255,255,255,.1)}
+.service-card:hover{border-color:rgba(231,183,55,.55)}
+.sound-item>span,.sound-item svg,.contact-note,.text-link{color:#e7b737}
+.contact{background:radial-gradient(ellipse at 78% 42%,rgba(231,183,55,.13),transparent 42%),#080808}
+.footer{background:#030303}
+@media(max-width:650px){
+ .island-wrap{display:flex;left:auto;right:65px;transform:none;width:210px;min-height:60px}
+ .gold-island{width:190px}
+ .island-toggle{width:44px;height:44px;top:9px}
+ .island-menu{top:58px;width:205px;padding-top:30px}
+ .header-book{display:none}
+ .header nav{display:none}
+ .mobile-menu{display:none}
+}
