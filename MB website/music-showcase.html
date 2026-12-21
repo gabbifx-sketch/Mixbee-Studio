@@ -39,7 +39,7 @@
         <div class="music-container">
 
             <!-- Track 1 -->
-            <article class="music-track">
+            <article class="music-track reveal">
                 <div class="track-image">
                     <span class="track-number">01</span>
                     <img src="./assests/imgs/6Z0A4216.jpg" alt="Track Name One artwork">
@@ -125,6 +125,22 @@
         <p>Developed by <span style="color: var(--pColor);">Gabbi❤️</span></p>
     </footer>
 
+
+
+    <script>
+        const trackObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    trackObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.music-track.reveal').forEach(track => {
+            trackObserver.observe(track);
+        });
+    </script>
 
 </body>
 </html>
