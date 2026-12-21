@@ -443,7 +443,10 @@
             });
         });
 
-        viewerClose.addEventListener('click', () => galleryViewer.close());
+        viewerClose.addEventListener('click', () => {
+            galleryViewer.close();
+            document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
+        });
         galleryViewer.addEventListener('click', event => {
             if (event.target === galleryViewer) galleryViewer.close();
         });
