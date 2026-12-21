@@ -29,8 +29,15 @@ body {
 }
 @media (max-width: 720px) {
     body {
+        background-image: none;
+        background-attachment: scroll;
+    }
+
+    .hero {
+        background-image: url('../imgs/hero-bg.jpeg');
         background-size: cover;
-        background-position: center;
+        background-position: center center;
+        background-repeat: no-repeat;
         background-attachment: scroll;
     }
 }
